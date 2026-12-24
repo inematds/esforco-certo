@@ -48,6 +48,32 @@ cat politica/CLAUDE-esforco.md >> ~/meu-projeto/CLAUDE.md
 | `exemplos/` | Report from the test project and a summary of a production machine. |
 | `tests/` | 19 offline tests: `python3 -m unittest discover tests`. |
 
+## How much it costs
+
+The guide and the kit are free, and the audit uses no AI. For the test and the agents, you need a subscription that includes Claude Code: they use your plan's limit, with no pay-per-use charges in default mode. Check the price on the official website.
+
+- **🧠 AI:** The test runs the same task in 3 model and effort combinations, unless you change it. Each run uses your plan's limit. The kit's agents use it too.
+- **⚙️ Software, no AI:** The audit reads your project's files and points out what is expensive. It runs on your computer with Python 3, with no internet and no AI usage.
+- **🔌 External service:** None in default mode: the test removes the API key from the environment. It only uses the API, which charges per use, if you turn that on deliberately.
+
+## What’s in the toolkit
+
+This kit helps you see which model and effort level your project runs Claude on, find what is unnecessarily expensive, and compare options on your own work. Here’s what you get:
+
+**The main pieces**
+
+- **[Model and effort audit](auditar.py)**: reads settings, agents, and scripts and lists the model and effort level written in each place, with warnings and tips.
+- **[Side-by-side test](ab.sh)**: runs the same task in two or more combinations and builds a table with time, tokens (generated text), and equivalent cost.
+- **[Ready-to-paste rule (in Portuguese)](politica/CLAUDE-esforco.md)**: tells your AI which model and effort level to use for everyday work, hard work, and mechanical tasks.
+- **[Three ready-made agents](agentes/)**: split the work into everyday, long, and mechanical, each with its model and effort level already set.
+- **[Method for comparing models](politica/comparar-modelos.en.md)**: explains three experiments and includes a scoring sheet to separate capability, interpretation, and effort.
+
+**What else is included**
+
+- **[Guide for a long job (in Portuguese)](resets.md)**: walks you through choosing, preparing, and wrapping up a long job on Fable; it was made for the promotion that ended on 11/16/2026.
+- **[Sample reports](exemplos/)**: show the audit of a test project and the summary of a production machine, with the warnings found.
+- **[Kit tests](tests/)**: check, without using the internet, that the audit finds what it should and that the side-by-side test rejects invalid requests.
+
 ## The process, from start to finish
 
 | # | Step | Command | Who |

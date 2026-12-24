@@ -100,7 +100,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -142,7 +142,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In short</span>
+  <span class="kicker chip">What this kit is for</span>
   <p>right effort is a free kit for people who use Claude Code with projects and bots. It reads your project's settings, agents, and scripts, then shows which model (Fable, Opus, Sonnet, Haiku) and effort level each one uses. Effort is how much the model thinks before responding, on a five-level scale: <code>low</code> &lt; <code>medium</code> &lt; <code>high</code> &lt; <code>xhigh</code> &lt; <code>max</code>. It points out what is unnecessarily expensive, provides a ready-to-paste rule for your CLAUDE.md, and includes a test that runs the same task at two effort levels through your subscription so you can compare. You need Python 3 and, for the test, Claude Code; the audit uses no internet or API.</p>
 </div></section>
 
@@ -213,6 +213,52 @@
     <span>Choose the default</span><span class="arr">→</span>
     <span>--estrito in CI</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">How much it costs</span>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free, and the audit uses no AI. For the test and the agents, you need a subscription that includes Claude Code: they use your plan's limit, with no pay-per-use charges in default mode. Check the price on the official website.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>The test runs the same task in 3 model and effort combinations, unless you change it. Each run uses your plan's limit. The kit's agents use it too.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The audit reads your project's files and points out what is expensive. It runs on your computer with Python 3, with no internet and no AI usage.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>None in default mode: the test removes the API key from the environment. It only uses the API, which charges per use, if you turn that on deliberately.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Audit the project and see what is expensive</td><td data-l="Who does it">⚙️ auditar.py</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">uses no model</td></tr>
+<tr><td data-l="Step">Read the alerts, adjust the default, and paste the rule into your project</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">uses no model</td></tr>
+<tr><td data-l="Step">Compare the same task at two or more effort levels</td><td data-l="Who does it">🧠 Claude Code</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>-c</code> option, in <code>modelo:esforço</code> format</td></tr>
+<tr><td data-l="Step">Use the ready-made agents day to day</td><td data-l="Who does it">🧠 Claude Code</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>model</code> and <code>effort</code></td></tr>
+<tr><td data-l="Step">Rerun the audit whenever the project changes</td><td data-l="Who does it">⚙️ auditar.py</td><td data-l="What it uses">no AI</td><td data-l="Where to change the model">uses no model</td></tr>
+</table></div>
+<p class="cu-n">The dollar amount in the test's table is only an equivalent based on API pricing: on a subscription, you pay in plan limit. More combinations and higher effort use more.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">What’s in the kit</span>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you see which model and effort level your project runs Claude on, find what is unnecessarily expensive, and compare options on your own work. You get everything in the list below. It's free and lives in a single folder; the audit runs on your computer with Python 3, and the test uses your Claude subscription's limit.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Model and effort audit</strong><span>reads settings, agents, and scripts and lists the model and effort level written in each place, with warnings and tips.</span></div></li>
+<li><div><strong>Side-by-side test</strong><span>runs the same task in two or more combinations and builds a table with time, tokens (generated text), and equivalent cost.</span></div></li>
+<li><div><strong>Ready-to-paste rule (in Portuguese)</strong><span>tells your AI which model and effort level to use for everyday work, hard work, and mechanical tasks.</span></div></li>
+<li><div><strong>Three ready-made agents</strong><span>split the work into everyday, long, and mechanical, each with its model and effort level already set.</span></div></li>
+<li><div><strong>Method for comparing models</strong><span>explains three experiments and includes a scoring sheet to separate capability, interpretation, and effort.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What else is included</h3>
+<ul class="lista sim">
+<li><div><strong>Guide for a long job (in Portuguese)</strong><span>walks you through choosing, preparing, and wrapping up a long job on Fable; it was made for the promotion that ended on 11/16/2026.</span></div></li>
+<li><div><strong>Sample reports</strong><span>show the audit of a test project and the summary of a production machine, with the warnings found.</span></div></li>
+<li><div><strong>Kit tests</strong><span>check, without using the internet, that the audit finds what it should and that the side-by-side test rejects invalid requests.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

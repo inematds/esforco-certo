@@ -52,6 +52,32 @@ cat politica/CLAUDE-esforco.md >> ~/meu-projeto/CLAUDE.md
 | `exemplos/` | Relatório do projeto de teste e o resumo de uma máquina de produção. |
 | `tests/` | 19 testes sem rede: `python3 -m unittest discover tests`. |
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e a auditoria não gasta IA. Para o teste e os agentes, você precisa de uma assinatura que dê acesso ao Claude Code: eles gastam o limite do plano, sem cobrança por uso no modo padrão. Confira o preço no site oficial.
+
+- **🧠 IA:** O teste faz o mesmo trabalho em 3 combinações de modelo e esforço, se você não mudar. Cada rodada gasta o limite do plano. Os agentes do kit também gastam.
+- **⚙️ Programa, sem IA:** A auditoria lê os arquivos do projeto e aponta o que está caro. Roda no seu computador com Python 3, sem internet e sem gastar IA.
+- **🔌 Serviço externo:** Nenhuma no modo padrão: o teste retira a chave da API do ambiente. Só usa a API, que cobra por uso, se você ligar isso de propósito.
+
+## O que vem no kit
+
+Este kit serve para você ver em que modelo e esforço o seu projeto roda o Claude, achar o que está caro sem precisar e comparar opções no seu próprio trabalho. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Auditoria de modelo e esforço](auditar.py)**: lê configurações, agentes e scripts e lista o modelo e o esforço escritos em cada lugar, com alertas e dicas.
+- **[Teste lado a lado](ab.sh)**: roda a mesma tarefa em duas ou mais combinações e monta um quadro com tempo, tokens (texto gerado) e custo equivalente.
+- **[Regra pronta para colar](politica/CLAUDE-esforco.md)**: diz à sua IA qual modelo e esforço usar no dia a dia, no trabalho difícil e na tarefa mecânica.
+- **[Três agentes prontos](agentes/)**: separam o trabalho comum, o longo e o mecânico, cada um com modelo e esforço já definidos.
+- **[Método para comparar modelos](politica/comparar-modelos.md)**: explica três experimentos e traz uma ficha de notas para separar capacidade, interpretação e esforço.
+
+**O que vem junto**
+
+- **[Roteiro para um trabalho longo](resets.md)**: guia a escolha, o preparo e o fechamento de um trabalho longo no Fable; foi feito para a promoção que acabou em 16/11/2026.
+- **[Exemplos de relatório](exemplos/)**: mostram a auditoria de um projeto de teste e o resumo de uma máquina de produção, com os alertas achados.
+- **[Testes do kit](tests/)**: conferem, sem usar internet, se a auditoria acha o que deve e se o teste lado a lado recusa pedidos errados.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |

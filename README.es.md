@@ -48,6 +48,32 @@ cat politica/CLAUDE-esforco.md >> ~/meu-projeto/CLAUDE.md
 | `exemplos/` | Informe del proyecto de prueba y resumen de una máquina de producción. |
 | `tests/` | 19 pruebas sin red: `python3 -m unittest discover tests`. |
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y la auditoría no gasta IA. Para la prueba y los agentes, necesitas una suscripción que dé acceso a Claude Code: gastan el límite del plan, sin cobro por uso en el modo predeterminado. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** La prueba hace el mismo trabajo en 3 combinaciones de modelo y esfuerzo, si no lo cambias. Cada ronda gasta el límite del plan. Los agentes del kit también gastan.
+- **⚙️ Programa, sin IA:** La auditoría lee los archivos del proyecto y señala lo que cuesta de más. Funciona en tu computadora con Python 3, sin internet y sin gastar IA.
+- **🔌 Servicio externo:** Ninguna en el modo predeterminado: la prueba quita la clave de la API del entorno. Solo usa la API, que cobra por uso, si lo activas a propósito.
+
+## Qué incluye el kit
+
+Este kit te ayuda a ver con qué modelo y esfuerzo tu proyecto ejecuta Claude, encontrar lo que cuesta de más sin necesidad y comparar opciones en tu propio trabajo. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Auditoría de modelo y esfuerzo](auditar.py)**: lee la configuración, los agentes y los scripts y lista el modelo y el esfuerzo escritos en cada lugar, con alertas y consejos.
+- **[Prueba lado a lado](ab.sh)**: ejecuta la misma tarea en dos o más combinaciones y arma un cuadro con tiempo, tokens (texto generado) y costo equivalente.
+- **[Regla lista para pegar (en portugués)](politica/CLAUDE-esforco.md)**: le dice a tu IA qué modelo y esfuerzo usar en el día a día, en el trabajo difícil y en la tarea mecánica.
+- **[Tres agentes listos](agentes/)**: separan el trabajo común, el largo y el mecánico, cada uno con modelo y esfuerzo ya definidos.
+- **[Método para comparar modelos](politica/comparar-modelos.es.md)**: explica tres experimentos e incluye una ficha de notas para separar capacidad, interpretación y esfuerzo.
+
+**Lo que viene incluido**
+
+- **[Guía para un trabajo largo (en portugués)](resets.md)**: orienta la elección, la preparación y el cierre de un trabajo largo en Fable; se hizo para la promoción que terminó el 16/11/2026.
+- **[Ejemplos de informe](exemplos/)**: muestran la auditoría de un proyecto de prueba y el resumen de una máquina de producción, con las alertas encontradas.
+- **[Pruebas del kit](tests/)**: verifican, sin usar internet, si la auditoría encuentra lo que debe y si la prueba lado a lado rechaza pedidos incorrectos.
+
 ## El proceso, de principio a fin
 
 | # | Paso | Comando | Quién |
